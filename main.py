@@ -24,8 +24,13 @@ def main():
             if event.type == pygame.QUIT:
                 return
         pygame.Surface.fill(screen, "black")
+
+        # player calls(?)
         player_var.draw(screen)
+        player_var.update(dt)
+        
         pygame.display.flip()
+        
         dt = clock.tick(60) / 1000 # call at end
 
 if __name__ == "__main__":
