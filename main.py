@@ -1,6 +1,7 @@
 import pygame
 from constants import *
 from logger import log_state
+from player import Player
 
 def main():
     pygame.init()
@@ -8,9 +9,13 @@ def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
-
+    
+    # define FPS
     clock = pygame.time.Clock()
     dt = 0.0
+
+    #before starting loop, create Player at center of the screen
+    player_var = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
     # the game loop
     while True:
@@ -18,7 +23,8 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
-        pygame.Surface.fill(screen,"black")
+        pygame.Surface.fill(screen, "black")
+        player_var.draw(screen)
         pygame.display.flip()
         dt = clock.tick(60) / 1000 # call at end
 
