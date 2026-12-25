@@ -1,6 +1,7 @@
 import pygame
+import sys
 from constants import *
-from logger import log_state
+from logger import log_state, log_event
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
@@ -44,8 +45,15 @@ def main():
         # create background for game
         pygame.Surface.fill(screen, "black")
 
-        # update player movement every frame
+        # update updatable entities
         updatable.update(dt)
+
+        # check for asteroid collisions
+        for asteroid in asteroids:
+            if asteroid.collides_with(player_obj):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
 
         # draw sprites on the screen every frame
         for sprite in drawable:
