@@ -2,6 +2,8 @@ import pygame
 from constants import *
 from logger import log_state
 from player import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 
 def main():
     pygame.init()
@@ -16,15 +18,18 @@ def main():
     clock = pygame.time.Clock()
     dt = 0.0
 
-    # create two main groups for game objects
+    # create groups and containers for game objects
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
 
-    # set both groups as containers for the Player
     Player.containers = (updatable, drawable)
+    Asteroid.containers = (asteroids, updatable, drawable)
+    AsteroidField.containers = (updatable)
 
     # before starting main game loop, create Player at center of the screen
-    player_var = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    player_obj = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    asteroid_obj = AsteroidField()
 
     # main game loop
     while True:
